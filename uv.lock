@@ -1,6 +1,10 @@
 version = 1
 revision = 3
 requires-python = ">=3.12"
+conflicts = [[
+    { package = "flows", group = "hmz" },
+    { package = "flows", group = "hmz-flame-chasoid" },
+]]
 
 [[package]]
 name = "annotated-types"
@@ -115,31 +119,6 @@ wheels = [
 ]
 
 [[package]]
-name = "continue-loop-flow"
-version = "0.1.0"
-source = { virtual = "." }
-
-[package.dev-dependencies]
-dev = [
-    { name = "hmz" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-timeout" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "hmz", git = "https://github.com/humanfia/humanize" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-asyncio", specifier = ">=1.4.0" },
-    { name = "pytest-timeout", specifier = ">=2.3" },
-    { name = "ruff", specifier = ">=0.16.5" },
-]
-
-[[package]]
 name = "cryptography"
 version = "50.0.2"
 source = { registry = "https://pypi.org/simple" }
@@ -218,9 +197,58 @@ wheels = [
 ]
 
 [[package]]
+name = "flows"
+version = "0.0.0"
+source = { virtual = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-timeout" },
+    { name = "ruff" },
+]
+hmz = [
+    { name = "hmz", version = "0.0.0", source = { git = "https://github.com/humanfia/humanize?rev=754d74a2ba5af633a5e75c32c3e4356552884e68#754d74a2ba5af633a5e75c32c3e4356552884e68" } },
+]
+hmz-flame-chasoid = [
+    { name = "hmz", version = "0.0.0", source = { git = "https://github.com/humanfia/humanize?rev=180765742ab692f151093c38069773252a73c123#180765742ab692f151093c38069773252a73c123" } },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=8" },
+    { name = "pytest-asyncio", specifier = ">=1.4.0" },
+    { name = "pytest-timeout", specifier = ">=2.3" },
+    { name = "ruff", specifier = ">=0.16.5" },
+]
+hmz = [{ name = "hmz", git = "https://github.com/humanfia/humanize?rev=754d74a2ba5af633a5e75c32c3e4356552884e68" }]
+hmz-flame-chasoid = [{ name = "hmz", git = "https://github.com/humanfia/humanize?rev=180765742ab692f151093c38069773252a73c123" }]
+
+[[package]]
 name = "hmz"
 version = "0.0.0"
-source = { git = "https://github.com/humanfia/humanize#754d74a2ba5af633a5e75c32c3e4356552884e68" }
+source = { git = "https://github.com/humanfia/humanize?rev=180765742ab692f151093c38069773252a73c123#180765742ab692f151093c38069773252a73c123" }
+dependencies = [
+    { name = "dateparser" },
+    { name = "psutil" },
+    { name = "pydantic" },
+    { name = "pyfiglet" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "semver" },
+    { name = "sentry-sdk" },
+    { name = "textual" },
+    { name = "tomlkit" },
+    { name = "typing-extensions" },
+]
+
+[[package]]
+name = "hmz"
+version = "0.0.0"
+source = { git = "https://github.com/humanfia/humanize?rev=754d74a2ba5af633a5e75c32c3e4356552884e68#754d74a2ba5af633a5e75c32c3e4356552884e68" }
 dependencies = [
     { name = "cryptography" },
     { name = "dateparser" },
@@ -237,7 +265,7 @@ dependencies = [
     { name = "rich" },
     { name = "semver" },
     { name = "sentry-sdk" },
-    { name = "textual", extra = ["syntax"] },
+    { name = "textual", extra = ["syntax"], marker = "extra == 'group-5-flows-hmz'" },
     { name = "tomlkit" },
     { name = "typing-extensions" },
     { name = "websockets" },
@@ -585,7 +613,7 @@ name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-5-flows-hmz' and extra == 'group-5-flows-hmz-flame-chasoid')" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -602,7 +630,7 @@ version = "1.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'group-5-flows-hmz' and extra == 'group-5-flows-hmz-flame-chasoid')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/2c/de/80724f9b5b9eca1a654179cae6edc51aaa0a355a9834a736e2a188b91780/pytest_asyncio-1.5.0.tar.gz", hash = "sha256:92c8fa83ca419fd0d4bd6a34df6520dae435841d3733c319343249492adf37f7", size = 146227, upload-time = "2026-11-12T16:35:49.845Z" }
 wheels = [
@@ -857,7 +885,7 @@ name = "textual"
 version = "8.2.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "markdown-it-py", extra = ["linkify"] },
+    { name = "markdown-it-py", extra = ["linkify"], marker = "extra == 'group-5-flows-hmz' or extra == 'group-5-flows-hmz-flame-chasoid'" },
     { name = "mdit-py-plugins" },
     { name = "platformdirs" },
     { name = "pygments" },

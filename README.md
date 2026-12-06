@@ -1,79 +1,55 @@
-# continue_loop _(continue-loop-flow)_
+# flows
 
-The continue loop as an hmz flow: the task once, then "continue" in the same session until the budget is spent.
+Humanfia's [hmz](https://github.com/humanfia/humanize) flows, one directory each. Every flow is
+released on its own and listed in the [flowverse](https://github.com/humanfia/flowverse), which
+pins each version to a commit of this repository and to the flow's directory in it.
 
-One agent, one session: the task is its first turn, and `continue` is every turn after it. It
-is the `continue_loop` that [FlowBench](https://humanfia.ai/flowbench/) scores.
-
-## Table of Contents
-
-- [Install](#install)
-- [Usage](#usage)
-  - [What ends it](#what-ends-it)
-  - [Picking it up](#picking-it-up)
-- [Maintainers](#maintainers)
-- [Contributing](#contributing)
-- [License](#license)
+| Flow | What it does | Docs |
+| --- | --- | --- |
+| `ralph_loop` | The task again and again, a fresh session every round, until the budget is spent. | [docs](docs/ralph_loop/README.md) |
+| `stateful_ralph` | The Ralph loop with memory: the task again and again in one session that remembers every round. | [docs](docs/stateful_ralph/README.md) |
+| `continue_loop` | The task once, then "continue" in the same session until the budget is spent. | [docs](docs/continue_loop/README.md) |
+| `goal` | The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent. | [docs](docs/goal/README.md) |
+| `flame_chase` | Two agents take turns on the same task, each turn a fresh session, until the budget is spent. | [docs](docs/flame_chase/README.md) |
+| `flame_chasoid` | The flame chase and its variants (agent cleanup, fixed interrupt, parallel lanes) as subflows of one flow. | [docs](docs/flame_chasoid/README.md) |
+| `rlar` | An actor works in one session until a fresh reviewer, reading the repository each round, says the task is done. | [docs](docs/rlar/README.md) |
+| `humanize1` | PolyArch/humanize's gen-idea, gen-plan and RLCR loops: plan first, then build under review. | [docs](docs/humanize1/README.md) |
 
 ## Install
 
-You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to
-**Flowverses → official → continue_loop** and **Install** it.
+In `hmz`, open `/flows`, go to **Flowverses** and install a flow from the official flowverse; or
+run one straight from here at a release, `hmz exec -f git+https://github.com/humanfia/flows@ralph_loop-v0.1.0#ralph_loop ...`.
 
-To run a release without installing it, name it by its git ref:
-
-```sh
-hmz exec -f git+https://github.com/humanfia/continue-loop-flow@v0.1.0#continue_loop ...
-```
-
-## Usage
+## Layout
 
 ```text
-❯ $continue_loop the task
+<flow>/            the flow: what its flowverse manifest's `subdir` names, and all hmz installs
+docs/<flow>/       its README
+tests/<flow>/      its tests; tests/doubles.py and tests/conftest.py are shared
 ```
 
-```sh
-hmz exec -f continue_loop -a agent=claude/claude-opus-5:high \
-    -p budget.cost=5 "the task"
-```
+A flow imports nothing from outside its own directory, since that directory is all hmz copies.
 
-| Role | Needs | |
-| --- | --- | --- |
-| `agent` | nothing | Takes the task, then every `continue`. |
+## Releasing
 
-The flow takes no params of its own.
+Releases are tagged `<flow>-v<version>`, `ralph_loop-v0.2.0`, and listed by a manifest in the
+flowverse with `repo: humanfia/flows`, `ref: <the tag>`, the commit it points at and
+`subdir: <flow>`. A version changing nothing else merges there by itself once its checks pass.
 
-### What ends it
+The versions released before the flows moved here keep their original commits, which this
+repository's history holds, and their original tags under the `<flow>-` prefix.
 
-The budget: the turn that finds it spent ends the run. A turn that fails ends the run with that
-failure, once hmz has retried what could be retried.
-
-### Picking it up
-
-There is nothing to pick up: a new run starts a new session on the task.
-
-Another flow can call it by ref, `load("continue_loop")`; see
-[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).
-
-## Maintainers
-
-[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).
-
-## Contributing
-
-Issues and pull requests are welcome. The flow is the `continue_loop/` directory; its tests are in
-`tests/`. With [uv](https://docs.astral.sh/uv/):
+## Development
 
 ```sh
 uv sync
-uv run ruff check
-uv run ruff format --check
-uv run pytest
+uv run pytest --ignore=tests/flame_chasoid
+uv run --no-default-groups --group dev --group hmz-flame-chasoid pytest tests/flame_chasoid
+uv run ruff check && uv run ruff format --check
 ```
 
-CI runs the same on every pull request. A release is a `vX.Y.Z` tag on `main`; it reaches hmz
-users once a `flows/continue_loop/X.Y.Z/flow.yaml` pointing at it is merged into
-[humanfia/flowverse](https://github.com/humanfia/flowverse).
+`flame_chasoid` still imports `PermissionKind`, which later hmz dropped, so its tests run against
+the hmz it was released on until it is ported.
 
 ## License
 

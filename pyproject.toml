@@ -1,7 +1,7 @@
 [project]
-name = "continue-loop-flow"
-version = "0.1.0"
-description = 'The continue loop as an hmz flow: the task once, then "continue" in the same session until the budget is spent.'
+name = "flows"
+version = "0.0.0"
+description = "Humanfia's hmz flows, one directory each, released and listed in the flowverse one by one."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
@@ -9,21 +9,27 @@ license-files = ["LICENSE"]
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/humanfia/continue-loop-flow"
-Issues = "https://github.com/humanfia/continue-loop-flow/issues"
+Repository = "https://github.com/humanfia/flows"
+Issues = "https://github.com/humanfia/flows/issues"
 
 [dependency-groups]
 dev = [
-    "hmz @ git+https://github.com/humanfia/humanize",
     "pytest>=8",
     "pytest-asyncio>=1.4.0",
     "pytest-timeout>=2.3",
     "ruff>=0.16.5",
 ]
+# The hmz every flow is tested against, but flame_chasoid.
+hmz = ["hmz @ git+https://github.com/humanfia/humanize@754d74a2ba5af633a5e75c32c3e4356552884e68"]
+# flame_chasoid still imports `PermissionKind`, which later hmz dropped: it is tested on its own,
+# against the hmz it was released on, until it is ported.
+hmz-flame-chasoid = ["hmz @ git+https://github.com/humanfia/humanize@180765742ab692f151093c38069773252a73c123"]
 
 [tool.uv]
-# The flow is a directory hmz imports, not a package anybody installs.
+# Each flow is a directory hmz imports, not a package anybody installs.
 package = false
+default-groups = ["dev", "hmz"]
+conflicts = [[{ group = "hmz" }, { group = "hmz-flame-chasoid" }]]
 
 [tool.pytest.ini_options]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
@@ -40,3 +46,9 @@ line-length = 88
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
 # The formatter owns line length; prose it cannot split is left as written.
 ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Flow state is read as the flow API documents it, which is not as a dict.
+"flame_chasoid/**" = ["SIM401"]
+# A test loads the flow, which puts its directory on `sys.path`, before importing from it.
+"tests/flame_chasoid/**" = ["E402", "SIM401"]
