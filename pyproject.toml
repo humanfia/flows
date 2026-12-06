@@ -17,7 +17,7 @@ dev = [
     "pytest>=8",
     "pytest-asyncio>=1.4.0",
     "pytest-timeout>=2.3",
-    "ruff>=0.16.5",
+    "ruff>=0.17.6",
 ]
 # The hmz every flow but flame_chasoid is tested against: their tests read the interface each
 # declares as that hmz reports it.
