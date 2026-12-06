@@ -10,7 +10,6 @@ from hmz.flows import (
     LocalEnv,
     Outworlder,
     Permission,
-    PermissionKind,
     ScratchDirEnvMixin,
     ShellEnvMixin,
     TemporaryClonedDirEnvMixin,
@@ -29,12 +28,7 @@ class Actor(Agent):
     run task-provided builds, tests and evaluators, so every scope is writable.
     """
 
-    _permission = Permission(
-        local=PermissionKind.ALL,
-        user=PermissionKind.ALL,
-        system=PermissionKind.ALL,
-        online=PermissionKind.ALL,
-    )
+    _permission = Permission(preset="danger-full-access")
     _skills = (SKILL,)
 
 

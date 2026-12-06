@@ -47,8 +47,8 @@ uv run --no-default-groups --group dev --group hmz-flame-chasoid pytest tests/fl
 uv run ruff check && uv run ruff format --check
 ```
 
-`flame_chasoid` still imports `PermissionKind`, which later hmz dropped, so its tests run against
-the hmz it was released on until it is ported.
+`flame_chasoid` is tested against the hmz the flowverse installs with; the other flows' tests
+still read their declared interface as an earlier hmz reports it, so they run against that one.
 
 ## License
 

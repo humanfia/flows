@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from hmz.flows import FlowNotFound, Outworlder, Permission, PermissionKind, load
+from hmz.flows import FlowNotFound, Outworlder, Permission, load
 
 BASE = Path(__file__).parents[2] / "flame_chasoid"
 FLOW = f"{BASE}:parallel"
@@ -28,12 +28,7 @@ def test_public_flow_declares_fixed_seven_agent_topology() -> None:
     assert declared.resumable
     assert flow.resumable
     assert tuple(role.name for role in declared.agents) == (*ACTORS, "human")
-    full = Permission(
-        local=PermissionKind.ALL,
-        user=PermissionKind.ALL,
-        system=PermissionKind.ALL,
-        online=PermissionKind.ALL,
-    )
+    full = Permission(preset="danger-full-access")
     for role in declared.agents[:-1]:
         assert role.required
         assert not role.auto
