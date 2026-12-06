@@ -82,7 +82,7 @@ a tree that holds only the work under `work_paths` and a short `NEXT.md`.
 > [!WARNING]
 > **Each cleaning rewrites your git history.** It replaces the repository's history with a
 > single commit, `epoch N: distilled tree`. The history it replaces is archived outside the
-> repository, never deleted; see [History archive](../../flame_chasoid/_agent_cleanup/README.md#history-archive)
+> repository, never deleted; see [History archive](_agent_cleanup/README.md#history-archive)
 > for how to read it back. Run this on a clone you are willing to have rewritten.
 
 ```text
@@ -135,7 +135,7 @@ JSON list. The rest have defaults:
 
 What a turn and a cleaning epoch do, what git never tracks, how to read the archived history
 and where a run keeps its data are in the
-[`_agent_cleanup`](../../flame_chasoid/_agent_cleanup/README.md) package both flows drive.
+[`_agent_cleanup`](_agent_cleanup/README.md) package both flows drive.
 
 **What ends it.** The [budget](https://humanfia.ai/humanize/features/allowances); a
 cleaning it interrupts puts the tree back first. Or three turns in a row that come to nothing:
@@ -187,7 +187,7 @@ Every param has a default, so FlowBench, which passes no `-p`, can run it. The w
 
 | Param | Default | |
 | --- | --- | --- |
-| `gate_config` | unset | Absolute path to the trusted native evaluator connection JSON (see [`gate.example.json`](../../flame_chasoid/_fixed_interrupt/gate.example.json)); unset for a FlowBench task. |
+| `gate_config` | unset | Absolute path to the trusted native evaluator connection JSON (see [`gate.example.json`](_fixed_interrupt/gate.example.json)); unset for a FlowBench task. |
 | `run_dir` | unset | New absolute controller output directory, outside the workspace; a fresh one under `~/.fixed_interrupt_flame_chase/` when unset. |
 | `evaluator_url` | `http://evaluator` | The FlowBench evaluator, used when no `gate_config` is given. |
 | `max_valid_submissions_per_session` | `5` | *k*: accepted experiments before an option closes. |
@@ -242,10 +242,10 @@ PYTHONPATH=/ABS/flows/flame_chasoid python -m _fixed_interrupt.evaluator \
   --host 127.0.0.1 --port 8765
 ```
 
-Copy [`gate.example.json`](../../flame_chasoid/_fixed_interrupt/gate.example.json) outside the
+Copy [`gate.example.json`](_fixed_interrupt/gate.example.json) outside the
 workspace and fill its absolute file paths. The endpoint is a local evaluator URL; it is
 unrelated to a model provider's API base URL. Provider API keys and base URLs in
-[`providers.env.example`](../../flame_chasoid/_fixed_interrupt/providers.env.example) are empty.
+[`providers.env.example`](_fixed_interrupt/providers.env.example) are empty.
 Configure the native CLIs yourself; the flow does not read that template, copy credentials or
 configure providers automatically. No credentials are stored in its contract, results or
 prompt.
@@ -389,7 +389,7 @@ hmz exec -f flame_chasoid:parallel_git_pr \
     -p budget.duration=12h,budget.cost=500 "$(cat TASK.md)"
 ```
 
-[`examples/git-pr.sh`](../../flame_chasoid/examples/git-pr.sh) spells every param out.
+[`examples/git-pr.sh`](examples/git-pr.sh) spells every param out.
 
 Use it when the task has a number to beat, such as a benchmark, a score or a size, and a
 command that measures it. Nothing here asks a model whether a change is good: the measurement
@@ -433,7 +433,7 @@ Five more params are fixed, so that a launch cannot turn the measured setup into
 one: `git_pr_enabled` is `true`, and `global_knowledge_enabled`, `experiment_memory_enabled`,
 `token_efficient_enabled` and `main_update_monitor_enabled` are `false`. SQLite/WAL is the live
 truth, JSONL the audit stream, and JSON/Markdown disposable views; the
-[`_parallel_flame_chase_git_pr`](../../flame_chasoid/_parallel_flame_chase_git_pr/README.md)
+[`_parallel_flame_chase_git_pr`](_parallel_flame_chase_git_pr/README.md)
 package describes the runtime.
 
 #### parallel
@@ -480,7 +480,7 @@ All three lanes may use task-provided evaluators and attach an accepted candidat
 `deliverable_ready` report; the runtime binds every candidate to hashed artifacts and keeps a
 single-writer cross-lane board at `shared/leaderboard.json`, whose best is in every fresh lane
 prompt. Submitting a candidate grants no right to integrate source or act remotely. The
-[`_parallel_flame_chase`](../../flame_chasoid/_parallel_flame_chase/README.md) package describes the
+[`_parallel_flame_chase`](_parallel_flame_chase/README.md) package describes the
 runtime.
 
 #### What ends it
@@ -551,4 +551,4 @@ users once a `flows/flame_chasoid/X.Y.Z/flow.yaml` pointing at it is merged into
 
 ## License
 
-[Apache-2.0](../../LICENSE) © Humanfia
+[Apache-2.0](../LICENSE) © Humanfia

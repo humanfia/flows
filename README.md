@@ -6,14 +6,14 @@ pins each version to a commit of this repository and to the flow's directory in 
 
 | Flow | What it does | Docs |
 | --- | --- | --- |
-| `ralph_loop` | The task again and again, a fresh session every round, until the budget is spent. | [docs](docs/ralph_loop/README.md) |
-| `stateful_ralph` | The Ralph loop with memory: the task again and again in one session that remembers every round. | [docs](docs/stateful_ralph/README.md) |
-| `continue_loop` | The task once, then "continue" in the same session until the budget is spent. | [docs](docs/continue_loop/README.md) |
-| `goal` | The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent. | [docs](docs/goal/README.md) |
-| `flame_chase` | Two agents take turns on the same task, each turn a fresh session, until the budget is spent. | [docs](docs/flame_chase/README.md) |
-| `flame_chasoid` | The flame chase and its variants (agent cleanup, fixed interrupt, parallel lanes) as subflows of one flow. | [docs](docs/flame_chasoid/README.md) |
-| `rlar` | An actor works in one session until a fresh reviewer, reading the repository each round, says the task is done. | [docs](docs/rlar/README.md) |
-| `humanize1` | PolyArch/humanize's gen-idea, gen-plan and RLCR loops: plan first, then build under review. | [docs](docs/humanize1/README.md) |
+| `ralph_loop` | The task again and again, a fresh session every round, until the budget is spent. | [docs](ralph_loop/README.md) |
+| `stateful_ralph` | The Ralph loop with memory: the task again and again in one session that remembers every round. | [docs](stateful_ralph/README.md) |
+| `continue_loop` | The task once, then "continue" in the same session until the budget is spent. | [docs](continue_loop/README.md) |
+| `goal` | The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent. | [docs](goal/README.md) |
+| `flame_chase` | Two agents take turns on the same task, each turn a fresh session, until the budget is spent. | [docs](flame_chase/README.md) |
+| `flame_chasoid` | The flame chase and its variants (agent cleanup, fixed interrupt, parallel lanes) as subflows of one flow. | [docs](flame_chasoid/README.md) |
+| `rlar` | An actor works in one session until a fresh reviewer, reading the repository each round, says the task is done. | [docs](rlar/README.md) |
+| `humanize1` | PolyArch/humanize's gen-idea, gen-plan and RLCR loops: plan first, then build under review. | [docs](humanize1/README.md) |
 
 ## Install
 
@@ -23,8 +23,7 @@ run one straight from here at a release, `hmz exec -f git+https://github.com/hum
 ## Layout
 
 ```text
-<flow>/            the flow: what its flowverse manifest's `subdir` names, and all hmz installs
-docs/<flow>/       its README
+<flow>/            the flow, with its README: what its manifest's `subdir` names, and all hmz installs
 tests/<flow>/      its tests; tests/doubles.py and tests/conftest.py are shared
 ```
 

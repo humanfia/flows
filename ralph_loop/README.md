@@ -79,4 +79,4 @@ users once a `flows/ralph_loop/X.Y.Z/flow.yaml` pointing at it is merged into
 
 ## License
 
-[Apache-2.0](../../LICENSE) © Humanfia
+[Apache-2.0](../LICENSE) © Humanfia

@@ -1,11 +1,9 @@
-# stateful_ralph
+# continue_loop
 
-The Ralph loop with memory, as an hmz flow: the task again and again in one session that remembers every round.
+The continue loop as an hmz flow: the task once, then "continue" in the same session until the budget is spent.
 
-One agent is given the task again and again in one session, so every round remembers the rounds
-before it. It is the `stateful_ralph` that [FlowBench](https://humanfia.ai/flowbench/) scores;
-[ralph_loop](../ralph_loop/README.md) is the same loop with a fresh session
-every round.
+One agent, one session: the task is its first turn, and `continue` is every turn after it. It
+is the `continue_loop` that [FlowBench](https://humanfia.ai/flowbench/) scores.
 
 ## Table of Contents
 
@@ -20,28 +18,28 @@ every round.
 ## Install
 
 You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to
-**Flowverses → official → stateful_ralph** and **Install** it.
+**Flowverses → official → continue_loop** and **Install** it.
 
 To run a release without installing it, name it by its git ref:
 
 ```sh
-hmz exec -f git+https://github.com/humanfia/flows@stateful_ralph-v0.1.0#stateful_ralph ...
+hmz exec -f git+https://github.com/humanfia/flows@continue_loop-v0.1.0#continue_loop ...
 ```
 
 ## Usage
 
 ```text
-❯ $stateful_ralph the task
+❯ $continue_loop the task
 ```
 
 ```sh
-hmz exec -f stateful_ralph -a agent=claude/claude-opus-5:high \
+hmz exec -f continue_loop -a agent=claude/claude-opus-5:high \
     -p budget.cost=5 "the task"
 ```
 
 | Role | Needs | |
 | --- | --- | --- |
-| `agent` | nothing | Takes every round, in one session. |
+| `agent` | nothing | Takes the task, then every `continue`. |
 
 The flow takes no params of its own.
 
@@ -52,10 +50,9 @@ failure, once hmz has retried what could be retried.
 
 ### Picking it up
 
-The session is kept after every round, so `--resume` carries the conversation on from the last
-round that finished.
+There is nothing to pick up: a new run starts a new session on the task.
 
-Another flow can call it by ref, `load("stateful_ralph")`; see
+Another flow can call it by ref, `load("continue_loop")`; see
 [A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).
 
 ## Maintainers
@@ -64,7 +61,7 @@ Another flow can call it by ref, `load("stateful_ralph")`; see
 
 ## Contributing
 
-Issues and pull requests are welcome. The flow is the `stateful_ralph/` directory; its tests are in
+Issues and pull requests are welcome. The flow is the `continue_loop/` directory; its tests are in
 `tests/`. With [uv](https://docs.astral.sh/uv/):
 
 ```sh
@@ -75,9 +72,9 @@ uv run pytest
 ```
 
 CI runs the same on every pull request. A release is a `vX.Y.Z` tag on `main`; it reaches hmz
-users once a `flows/stateful_ralph/X.Y.Z/flow.yaml` pointing at it is merged into
+users once a `flows/continue_loop/X.Y.Z/flow.yaml` pointing at it is merged into
 [humanfia/flowverse](https://github.com/humanfia/flowverse).
 
 ## License
 
-[Apache-2.0](../../LICENSE) © Humanfia
+[Apache-2.0](../LICENSE) © Humanfia
