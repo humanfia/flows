@@ -65,7 +65,7 @@ You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go t
 To run a release without installing it, name it by its git ref:
 
 ```sh
-hmz exec -f git+https://github.com/humanfia/flows@flame_chasoid-v0.1.0#flame_chasoid:parallel_git_pr ...
+hmz exec -f git+https://github.com/humanfia/flows@flame_chasoid-v0.1.1#flame_chasoid:parallel_git_pr ...
 ```
 
 A clone runs as a flow too: `hmz exec -f /ABS/flows/flame_chasoid:<flow>`.
@@ -206,7 +206,7 @@ The native MLE backend only. It runs `evaluator.py` from this repository, so kee
 where the evaluator process can import it:
 
 ```sh
-git clone --branch flame_chasoid-v0.1.0 https://github.com/humanfia/flows /ABS/flows
+git clone --branch flame_chasoid-v0.1.1 https://github.com/humanfia/flows /ABS/flows
 ```
 
 Prepare a **fresh** native MLE evaluator directory containing `mle-evaluator-server.py`,

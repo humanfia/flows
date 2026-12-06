@@ -3,7 +3,7 @@ name = "flows"
 version = "0.0.0"
 description = "Humanfia's hmz flows, one directory each, released and listed in the flowverse one by one."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = []
@@ -19,11 +19,12 @@ dev = [
     "pytest-timeout>=2.3",
     "ruff>=0.16.5",
 ]
-# The hmz every flow is tested against, but flame_chasoid.
+# The hmz every flow but flame_chasoid is tested against: their tests read the interface each
+# declares as that hmz reports it.
 hmz = ["hmz @ git+https://github.com/humanfia/humanize@754d74a2ba5af633a5e75c32c3e4356552884e68"]
-# flame_chasoid still imports `PermissionKind`, which later hmz dropped: it is tested on its own,
-# against the hmz it was released on, until it is ported.
-hmz-flame-chasoid = ["hmz @ git+https://github.com/humanfia/humanize@180765742ab692f151093c38069773252a73c123"]
+# flame_chasoid is tested against the hmz the flowverse installs with, its Permission presets
+# and per-limit grace included.
+hmz-flame-chasoid = ["hmz @ git+https://github.com/humanfia/humanize@2ace4953ba2de3653c919fd01041b729c3fbc30c"]
 
 [tool.uv]
 # Each flow is a directory hmz imports, not a package anybody installs.

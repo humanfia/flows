@@ -836,7 +836,7 @@ async def test_humanize_cuts_a_long_turn_off_and_the_turn_counts(
     assert landed is True
     session = coder.sessions[0]
     limits = session.requests[0].limits
-    assert limits.graceful is False
+    assert limits.deadline_graceful is False
     assert limits.deadline is not None
     assert limits.deadline - began == pytest.approx(0.24, abs=0.1)
     assert session.steered[0][0].startswith("You have been working for")
@@ -861,4 +861,4 @@ async def test_a_tighter_flow_budget_wins_and_is_not_taken_for_the_clock(
 
     limits = coder.sessions[0].requests[0].limits
     assert limits.deadline is not None
-    assert limits.graceful is False
+    assert limits.deadline_graceful is False

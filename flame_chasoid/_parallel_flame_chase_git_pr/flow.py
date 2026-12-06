@@ -22,10 +22,10 @@ from hmz.flows import (
     LocalEnv,
     Outworlder,
     Permission,
-    PermissionKind,
     ScratchDirEnvMixin,
     ShellEnvMixin,
     TemporaryClonedDirEnvMixin,
+    allow,
     flow,
 )
 from pydantic import Field
@@ -40,7 +40,7 @@ class Orchestrator(Agent):
 class LaneActor(Agent):
     # A lane pushes to the run's central repository and records receipts beside it, both
     # outside its own clone.
-    _permission = Permission(user=PermissionKind.ALL)
+    _permission = Permission(granular=(allow("~"),))
     _skills = (SKILL,)
 
 
@@ -48,8 +48,8 @@ class Workspace(
     LocalEnv,
     ShellEnvMixin,
     FilesEnvMixin,
-    ScratchDirEnvMixin,
     TemporaryClonedDirEnvMixin,
+    ScratchDirEnvMixin,
 ): ...
 
 

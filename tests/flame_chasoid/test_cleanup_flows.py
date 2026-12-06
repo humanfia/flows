@@ -303,7 +303,7 @@ async def test_a_turn_the_clock_ended_counts_and_hands_over(repo: Path) -> None:
 
     assert events == ["first", "second", "first"]
     session = chaser.sessions[0]
-    assert session.requests[0].limits.graceful is False
+    assert session.requests[0].limits.deadline_graceful is False
     assert any("Wrap up" in said for said, _ in session.steered)
 
 
@@ -335,7 +335,7 @@ async def test_a_turn_is_cut_off_even_when_the_run_ends_sooner_and_gracefully(
         )
 
     assert time.monotonic() - began < 5
-    assert coder.sessions[0].requests[0].limits.graceful is True
+    assert coder.sessions[0].requests[0].limits.deadline_graceful is True
 
 
 @pytest.mark.asyncio

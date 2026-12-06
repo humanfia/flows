@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from hmz.flows import Outworlder, PermissionKind, load
+from hmz.flows import Access, Outworlder, load
 
 FLOW = Path(__file__).parents[2] / "flame_chasoid"
 SKILL = "parallel-flame-chase-git-pr"
@@ -47,10 +47,8 @@ def test_only_canonical_git_pr_lite_is_offered() -> None:
         assert role.harness is None
         assert role.capabilities == frozenset()
         assert role.skills == (SKILL,)
-        expected = (
-            PermissionKind.READ if role.name == "orchestrator" else PermissionKind.ALL
-        )
-        assert role.permission.user == expected
+        expected = Access.READ if role.name == "orchestrator" else Access.WRITE
+        assert role.permission.access("~") == expected
     [workspace] = declared.envs
     assert workspace.name == "workspace"
     assert workspace.auto

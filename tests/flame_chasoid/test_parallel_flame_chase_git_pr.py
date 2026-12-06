@@ -41,6 +41,7 @@ from _parallel_flame_chase_git_pr.repository import (
 from _parallel_flame_chase_git_pr.runtime import SKILL
 from _parallel_flame_chase_git_pr.storage import CoordinationStore
 from hmz.flows import (
+    Access,
     Budget,
     Flow,
     OutputTokensExceeded,
@@ -743,7 +744,7 @@ async def test_every_lane_gets_an_isolated_clone_and_a_resumed_run_keeps_its_sta
         assert f"`{lane}/<experiment>`" in prompt
         assert "an equal PR-authoring research lane" in prompt
         assert "sole integration owner" not in prompt
-        assert first.permission.user == "all"
+        assert first.permission.access("~") == Access.WRITE
     state = state_of(root)
     run_id = state["run_id"]
     assert state["status"] == "stopped"
