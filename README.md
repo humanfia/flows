@@ -24,10 +24,18 @@ run one straight from here at a release, `hmz exec -f git+https://github.com/hum
 
 ```text
 <flow>/            the flow, with its README: what its manifest's `subdir` names, and all hmz installs
+<flow>/hmz.toml    what the flow is and the entries it is called by
 tests/<flow>/      its tests; tests/doubles.py and tests/conftest.py are shared
 ```
 
 A flow imports nothing from outside its own directory, since that directory is all hmz copies.
+
+Each flow's `hmz.toml` describes it to hmz releases that read the format: its `id` (the
+name it is called by), `name`, `description`, `url`, and one `[entries.<key>]` table per
+flow it can be called as, `<id>:<key>`, with `function = "<module>:<attr>"` naming a
+`@flow` relative to the flow's directory (`__init__` is its `__init__.py`). A flow with one
+entry is called by its `id` alone. Earlier hmz releases ignore the file and import the
+directory as before. `tests/test_manifests.py` checks every manifest.
 
 ## Releasing
 
