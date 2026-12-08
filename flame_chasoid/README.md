@@ -65,7 +65,7 @@ You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go t
 To run a release without installing it, name it by its git ref:
 
 ```sh
-hmz exec -f git+https://github.com/humanfia/flows@flame_chasoid-v0.1.1#flame_chasoid:parallel_git_pr ...
+hmz exec -f git+https://github.com/humanfia/flows@flame_chasoid-v0.2.0#flame_chasoid:parallel_git_pr ...
 ```
 
 A clone runs as a flow too: `hmz exec -f /ABS/flows/flame_chasoid:<flow>`.
@@ -545,9 +545,10 @@ concurrent synthetic submissions, and the FlowBench backend over real HTTP again
 FlowBench evaluator. Live CLIs, paid model calls, real benchmark grading and container
 isolation are not verified by them.
 
-CI runs the same on every pull request. A release is a `vX.Y.Z` tag on `main`; it reaches hmz
-users once a `flows/flame_chasoid/X.Y.Z/flow.yaml` pointing at it is merged into
-[humanfia/flowverse](https://github.com/humanfia/flowverse).
+CI runs the same on every pull request. A release is a `flame_chasoid-vX.Y.Z` tag on `main`: hmz
+users see it once they fetch the official flowverse, whose flow-ref in
+[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags
+for versions.
 
 ## License
 

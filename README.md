@@ -1,8 +1,8 @@
 # flows
 
 Humanfia's [hmz](https://github.com/humanfia/humanize) flows, one directory each. Every flow is
-released on its own and listed in the [flowverse](https://github.com/humanfia/flowverse), which
-pins each version to a commit of this repository and to the flow's directory in it.
+released on its own, as a git tag, and listed in the [flowverse](https://github.com/humanfia/flowverse)
+by a flow-ref to its directory here.
 
 | Flow | What it does | Docs |
 | --- | --- | --- |
@@ -18,12 +18,12 @@ pins each version to a commit of this repository and to the flow's directory in 
 ## Install
 
 In `hmz`, open `/flows`, go to **Flowverses** and install a flow from the official flowverse; or
-run one straight from here at a release, `hmz exec -f git+https://github.com/humanfia/flows@ralph_loop-v0.1.0#ralph_loop ...`.
+run one straight from here at a release, `hmz exec -f git+https://github.com/humanfia/flows@ralph_loop-v0.2.0#ralph_loop ...`.
 
 ## Layout
 
 ```text
-<flow>/            the flow, with its README: what its manifest's `subdir` names, and all hmz installs
+<flow>/            the flow, with its README: what its flow-ref's `#<flow>` names, and all hmz installs
 <flow>/hmz.toml    what the flow is and the entries it is called by
 tests/<flow>/      its tests; tests/doubles.py and tests/conftest.py are shared
 ```
@@ -39,9 +39,16 @@ directory as before. `tests/test_manifests.py` checks every manifest.
 
 ## Releasing
 
-Releases are tagged `<flow>-v<version>`, `ralph_loop-v0.2.0`, and listed by a manifest in the
-flowverse with `repo: humanfia/flows`, `ref: <the tag>`, the commit it points at and
-`subdir: <flow>`. A version changing nothing else merges there by itself once its checks pass.
+A release is a SemVer tag on `main` prefixed with the flow, `<flow>-v<version>` such as
+`ralph_loop-v0.2.0`, pushed by a maintainer: the minor version for a feature or a change to
+what a flow takes, the patch version for a fix. Nothing else changes. The flowverse lists each
+flow by a flow-ref under its `verse/`, `url = "git+https://github.com/humanfia/flows#<flow>"`,
+and hmz takes the flow's versions from this repository's tags, installing the newest that is
+not a prerelease (`-rc.1`) unless told otherwise.
+
+hmz releases that do not read `hmz.toml` list the flowverse's older index,
+`flows/<flow>/<version>/flow.yaml`, instead. It is frozen at the versions released before
+`hmz.toml`; those versions hold none, so a newer hmz lists their tags but refuses to install them.
 
 The versions released before the flows moved here keep their original commits, which this
 repository's history holds, and their original tags under the `<flow>-` prefix.

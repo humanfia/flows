@@ -23,7 +23,7 @@ You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go t
 To run a release without installing it, name it by its git ref:
 
 ```sh
-hmz exec -f git+https://github.com/humanfia/flows@goal-v0.1.0#goal ...
+hmz exec -f git+https://github.com/humanfia/flows@goal-v0.2.0#goal ...
 ```
 
 ## Usage
@@ -71,9 +71,10 @@ uv run ruff format --check
 uv run pytest
 ```
 
-CI runs the same on every pull request. A release is a `vX.Y.Z` tag on `main`; it reaches hmz
-users once a `flows/goal/X.Y.Z/flow.yaml` pointing at it is merged into
-[humanfia/flowverse](https://github.com/humanfia/flowverse).
+CI runs the same on every pull request. A release is a `goal-vX.Y.Z` tag on `main`: hmz
+users see it once they fetch the official flowverse, whose flow-ref in
+[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags
+for versions.
 
 ## License
 
