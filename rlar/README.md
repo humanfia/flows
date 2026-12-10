@@ -5,7 +5,7 @@ RLAR, `rlar`, as an hmz flow: an actor works in one session until a fresh review
 An actor works on the task in one session. After each of its turns a fresh reviewer is told the
 task and what the actor said, reads the repository, and either says the task is done or writes
 the review that becomes the actor's next prompt, word for word. It is the `rlar` that
-[FlowBench](https://humanfia.ai/flowbench/) scores.
+FlowBench scores.
 
 ## Table of Contents
 

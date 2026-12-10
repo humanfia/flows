@@ -3,7 +3,7 @@
 Stateful Ralph Loop, `stateful_ralph`, the Ralph Loop with memory as an hmz flow: the task again and again in one session that remembers every round.
 
 One agent is given the task again and again in one session, so every round remembers the rounds
-before it. It is the `stateful_ralph` that [FlowBench](https://humanfia.ai/flowbench/) scores;
+before it. It is the `stateful_ralph` that FlowBench scores;
 [ralph_loop](../ralph_loop/README.md) is the same loop with a fresh session
 every round.
 

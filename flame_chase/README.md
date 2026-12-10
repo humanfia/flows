@@ -3,7 +3,7 @@
 Flame-Chase, `flame_chase`, as an hmz flow: two agents take turns on the same task, each turn a fresh session, until the budget is spent.
 
 Two agents take turns on the same task. Each turn is a fresh session, so the two share nothing
-but the repository. It is the `flame_chase` that [FlowBench](https://humanfia.ai/flowbench/)
+but the repository. It is the `flame_chase` that FlowBench
 scores; its variants are in [flame_chasoid](../flame_chasoid/README.md).
 
 ## Table of Contents

@@ -4,7 +4,7 @@ Ralph Loop, `ralph_loop`, as an hmz flow: the task again and again, a fresh sess
 
 One agent is given the task again and again, each round in a session of its own, so what one
 round leaves the next is the repository and nothing else. It is the `ralph_loop` that
-[FlowBench](https://humanfia.ai/flowbench/) scores.
+FlowBench scores.
 
 ## Table of Contents
 

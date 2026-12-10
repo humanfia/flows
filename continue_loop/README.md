@@ -3,7 +3,7 @@
 Continue Loop, `continue_loop`, as an hmz flow: the task once, then "continue" in the same session until the budget is spent.
 
 One agent, one session: the task is its first turn, and `continue` is every turn after it. It
-is the `continue_loop` that [FlowBench](https://humanfia.ai/flowbench/) scores.
+is the `continue_loop` that FlowBench scores.
 
 ## Table of Contents
 
