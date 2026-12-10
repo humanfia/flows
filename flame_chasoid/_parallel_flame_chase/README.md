@@ -1,6 +1,6 @@
-# Parallel Flame Chase Runtime
+# Parallel Flame-Chase Runtime
 
-This private package contains the runtime of the Parallel Flame Chase flow. Files are grouped by
+This private package contains the runtime of the Parallel Flame-Chase flow. Files are grouped by
 responsibility:
 
 ```text

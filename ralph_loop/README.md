@@ -1,10 +1,10 @@
-# ralph_loop
+# Ralph Loop
 
-The Ralph loop as an hmz flow: the task again and again, a fresh session every round, until the budget is spent.
+Ralph Loop, `ralph_loop`, as an hmz flow: the task again and again, a fresh session every round, until the budget is spent.
 
 One agent is given the task again and again, each round in a session of its own, so what one
 round leaves the next is the repository and nothing else. It is the `ralph_loop` that
-[FlowBench](https://humanfia.ai/flowbench/) scores.
+FlowBench scores.
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@ round leaves the next is the repository and nothing else. It is the `ralph_loop`
 ## Install
 
 You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to
-**Flowverses → official → ralph_loop** and **Install** it.
+**Flowverses → official → Ralph Loop** and **Install** it.
 
 To run a release without installing it, name it by its git ref:
 

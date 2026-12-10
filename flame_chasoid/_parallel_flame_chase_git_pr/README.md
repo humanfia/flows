@@ -1,4 +1,4 @@
-# Parallel Flame Chase Git/PR Lite Runtime
+# Parallel Flame-Chase (Git PR) Lite Runtime
 
 This private package contains `flame_chasoid:parallel_git_pr` and the lane runtime it builds
 on. The flow's entry point imports the flow from `flow.py`, which is what makes it a flow of

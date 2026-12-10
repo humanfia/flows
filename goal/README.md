@@ -1,9 +1,9 @@
-# goal
+# Goal
 
-The harness's own /goal as an hmz flow: the task set once as the agent's goal, worked until it is met or the budget is spent.
+Goal, `goal`, the harness's own /goal as an hmz flow: the task set once as the agent's goal, worked until it is met or the budget is spent.
 
 One turn, `/goal <task>`, in one session: the model keeps working until it says the goal is met.
-It is the `goal` that [FlowBench](https://humanfia.ai/flowbench/) scores.
+It is the `goal` that FlowBench scores.
 
 ## Table of Contents
 
@@ -18,7 +18,7 @@ It is the `goal` that [FlowBench](https://humanfia.ai/flowbench/) scores.
 ## Install
 
 You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to
-**Flowverses → official → goal** and **Install** it.
+**Flowverses → official → Goal** and **Install** it.
 
 To run a release without installing it, name it by its git ref:
 

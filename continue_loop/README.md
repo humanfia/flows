@@ -1,9 +1,9 @@
-# continue_loop
+# Continue Loop
 
-The continue loop as an hmz flow: the task once, then "continue" in the same session until the budget is spent.
+Continue Loop, `continue_loop`, as an hmz flow: the task once, then "continue" in the same session until the budget is spent.
 
 One agent, one session: the task is its first turn, and `continue` is every turn after it. It
-is the `continue_loop` that [FlowBench](https://humanfia.ai/flowbench/) scores.
+is the `continue_loop` that FlowBench scores.
 
 ## Table of Contents
 
@@ -18,7 +18,7 @@ is the `continue_loop` that [FlowBench](https://humanfia.ai/flowbench/) scores.
 ## Install
 
 You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to
-**Flowverses → official → continue_loop** and **Install** it.
+**Flowverses → official → Continue Loop** and **Install** it.
 
 To run a release without installing it, name it by its git ref:
 
