@@ -1,6 +1,6 @@
-# humanize1
+# RLCR
 
-PolyArch/humanize's gen-idea, gen-plan and RLCR loops as hmz flows: plan first, then build under review.
+RLCR, `humanize1`: PolyArch/humanize's gen-idea, gen-plan and RLCR loops as hmz flows: plan first, then build under review.
 
 [PolyArch/humanize](https://github.com/PolyArch/humanize), the Claude Code plugin
 [humanize](https://github.com/humanfia/humanize) grew out of, as three flows you run one after
@@ -24,7 +24,7 @@ agents agreed on, and `rlcr` builds that plan under review until nothing is left
 ## Install
 
 You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to
-**Flowverses → official → humanize1** and **Install** it.
+**Flowverses → official → RLCR** and **Install** it.
 
 To run a release without installing it, name it by its git ref:
 

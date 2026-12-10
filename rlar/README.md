@@ -1,6 +1,6 @@
-# rlar
+# RLAR
 
-RLAR as an hmz flow: an actor works in one session until a fresh reviewer, reading the repository each round, says the task is done.
+RLAR, `rlar`, as an hmz flow: an actor works in one session until a fresh reviewer, reading the repository each round, says the task is done.
 
 An actor works on the task in one session. After each of its turns a fresh reviewer is told the
 task and what the actor said, reads the repository, and either says the task is done or writes
@@ -20,7 +20,7 @@ the review that becomes the actor's next prompt, word for word. It is the `rlar`
 ## Install
 
 You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to
-**Flowverses → official → rlar** and **Install** it.
+**Flowverses → official → RLAR** and **Install** it.
 
 To run a release without installing it, name it by its git ref:
 

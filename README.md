@@ -4,16 +4,19 @@ Humanfia's [hmz](https://github.com/humanfia/humanize) flows, one directory each
 released on its own, as a git tag, and listed in the [flowverse](https://github.com/humanfia/flowverse)
 by a flow-ref to its directory here.
 
-| Flow | What it does | Docs |
-| --- | --- | --- |
-| `ralph_loop` | The task again and again, a fresh session every round, until the budget is spent. | [docs](ralph_loop/README.md) |
-| `stateful_ralph` | The Ralph loop with memory: the task again and again in one session that remembers every round. | [docs](stateful_ralph/README.md) |
-| `continue_loop` | The task once, then "continue" in the same session until the budget is spent. | [docs](continue_loop/README.md) |
-| `goal` | The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent. | [docs](goal/README.md) |
-| `flame_chase` | Two agents take turns on the same task, each turn a fresh session, until the budget is spent. | [docs](flame_chase/README.md) |
-| `flame_chasoid` | The flame chase and its variants (agent cleanup, fixed interrupt, parallel lanes) as subflows of one flow. | [docs](flame_chasoid/README.md) |
-| `rlar` | An actor works in one session until a fresh reviewer, reading the repository each round, says the task is done. | [docs](rlar/README.md) |
-| `humanize1` | PolyArch/humanize's gen-idea, gen-plan and RLCR loops: plan first, then build under review. | [docs](humanize1/README.md) |
+Each flow is shown by its name, its `hmz.toml`'s `name`; its id is what refs, tags and
+`hmz exec -f` call it by.
+
+| Flow | Id | What it does | Docs |
+| --- | --- | --- | --- |
+| Ralph Loop | `ralph_loop` | The task again and again, a fresh session every round, until the budget is spent. | [docs](ralph_loop/README.md) |
+| Stateful Ralph Loop | `stateful_ralph` | The Ralph Loop with memory: the task again and again in one session that remembers every round. | [docs](stateful_ralph/README.md) |
+| Continue Loop | `continue_loop` | The task once, then "continue" in the same session until the budget is spent. | [docs](continue_loop/README.md) |
+| Goal | `goal` | The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent. | [docs](goal/README.md) |
+| Flame-Chase | `flame_chase` | Two agents take turns on the same task, each turn a fresh session, until the budget is spent. | [docs](flame_chase/README.md) |
+| Flame-Chasoid | `flame_chasoid` | The Flame-Chase and its variants (agent cleanup, fixed interrupt, parallel lanes) as subflows of one flow. | [docs](flame_chasoid/README.md) |
+| RLAR | `rlar` | An actor works in one session until a fresh reviewer, reading the repository each round, says the task is done. | [docs](rlar/README.md) |
+| RLCR | `humanize1` | PolyArch/humanize's gen-idea, gen-plan and RLCR loops: plan first, then build under review. | [docs](humanize1/README.md) |
 
 ## Install
 

@@ -1,19 +1,19 @@
-# flame_chasoid
+# Flame-Chasoid
 
-Flame Chasoid for hmz: the flame chase and its variants (agent cleanup, fixed interrupt, parallel lanes) as subflows of one flow.
+Flame-Chasoid, `flame_chasoid`, for hmz: the Flame-Chase and its variants (agent cleanup, fixed interrupt, parallel lanes) as subflows of one flow.
 
-Every flow here is [flame_chase](https://humanfia.ai/flows/flame-chase), agents
+Every flow here is [Flame-Chase](https://humanfia.ai/flows/flame-chase), agents
 taking turns in fresh sessions over one workspace, with something added. They are one
 [hmz](https://github.com/humanfia/humanize) flow, `flame_chasoid`, and each variant is a
 subflow of it:
 
-| Flow | What it adds |
-| --- | --- |
-| `flame_chasoid:agent_cleanup_ralph_loop` | One agent's [Ralph loop](https://humanfia.ai/flows/ralph-loop) whose workspace a `cleaner` agent distills every few turns. |
-| `flame_chasoid:agent_cleanup_flame_chase` | Two agents' flame chase whose workspace a `cleaner` agent distills every few turns. |
-| `flame_chasoid:fixed_interrupt` | Two agents alternating at accepted-experiment boundaries, counted by a trusted evaluator, then one blind final review. |
-| `flame_chasoid:parallel_git_pr` | Three lanes of alternating agents in clones of their own; a pull request reaches `main` only when a measurement shows it is better. |
-| `flame_chasoid:parallel` | Three report-driven lanes of alternating agents; only lane 1 writes your tree. |
+| Flow | Ref | What it adds |
+| --- | --- | --- |
+| Agent-cleanup Ralph Loop | `flame_chasoid:agent_cleanup_ralph_loop` | One agent's [Ralph Loop](https://humanfia.ai/flows/ralph-loop) whose workspace a `cleaner` agent distills every few turns. |
+| Agent-cleanup Flame-Chase | `flame_chasoid:agent_cleanup_flame_chase` | Two agents' Flame-Chase whose workspace a `cleaner` agent distills every few turns. |
+| Fixed-interrupt Flame-Chase | `flame_chasoid:fixed_interrupt` | Two agents alternating at accepted-experiment boundaries, counted by a trusted evaluator, then one blind final review. |
+| Parallel Flame-Chase (Git PR) | `flame_chasoid:parallel_git_pr` | Three lanes of alternating agents in clones of their own; a pull request reaches `main` only when a measurement shows it is better. |
+| Parallel Flame-Chase | `flame_chasoid:parallel` | Three report-driven lanes of alternating agents; only lane 1 writes your tree. |
 
 A bare `flame_chasoid` is refused: name the variant. `flame_chasoid:parallel` is left out of
 the lists where you pick a flow, so only its Git PR variant is offered there; it runs by its
@@ -60,7 +60,7 @@ added, so all of them go by its name.
 ## Install
 
 You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to
-**Flowverses → official → flame_chasoid** and **Install** it. Every variant comes with it.
+**Flowverses → official → Flame-Chasoid** and **Install** it. Every variant comes with it.
 
 To run a release without installing it, name it by its git ref:
 
